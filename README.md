@@ -15,7 +15,11 @@ password pill and animations.
 - Clock and date over the blurred wallpaper
 - Avatar, user switcher and session picker
 - Password field with animated error and a Caps Lock warning
-- Suspend, reboot and shut down, with a cancellable countdown
+- Suspend, reboot and shut down, with a cancellable countdown and a
+  tooltip naming each button and its key
+- On-screen keyboard (button or F3), for a broken key or a layout that
+  doesn't match the keys
+- Optional face login with Howdy
 - Light and dark palettes
 - Works standalone (Tokyo Night by default) and follows the lyne-dots theme
   once synced
@@ -130,6 +134,7 @@ and logins fail unless the password is `test`.
 | Esc | Close the session list, cancel a power action, clear the password |
 | F1 | Session list (↑ ↓ to move) |
 | F2 | Next user |
+| F3 | On-screen keyboard |
 | F10 / F11 / F12 | Suspend / reboot / shut down (press again to run) |
 
 ## Configuration
@@ -147,6 +152,31 @@ The layout is the `layout` key (`center`, `cards`, `wallpaper`, `split`,
 [General]
 layout=cards
 ```
+
+### On-screen keyboard
+
+The keyboard button (bottom right) and F3 need Qt Virtual Keyboard
+(`qt6-virtualkeyboard` on Arch, `qt6-qtvirtualkeyboard` on Fedora) and two
+lines in an SDDM config file such as `/etc/sddm.conf.d/10-keyboard.conf`:
+
+```ini
+[General]
+InputMethod=qtvirtualkeyboard
+GreeterEnvironment=QT_VIRTUALKEYBOARD_DESKTOP_DISABLE=1
+```
+
+`InputMethod=qtvirtualkeyboard` is SDDM's default. Without the
+`GreeterEnvironment` line, Qt also opens its own full-screen keyboard
+window on top of the theme. With `InputMethod=` empty the button stays
+hidden.
+
+### Face login (Howdy)
+
+`howdy=true` in `theme.conf.user` shows a "Log in with Howdy" pill under the
+password. It logs in with an empty password, so the sddm PAM stack must run
+`pam_howdy.so` for an empty password and skip it for a typed one (or every
+password login turns the camera on first). Leave it off otherwise: the pill
+would only fail.
 
 ### Without lyne-dots
 
