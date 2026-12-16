@@ -325,7 +325,7 @@ ColumnLayout {
 
             Text {
                 anchors.verticalCenter: parent.verticalCenter
-                text: face.busy ? qsTr("Looking for your face…") : qsTr("Log in with Howdy")
+                text: qsTr("Log in with Howdy")
                 font.family: Tokens.font
                 font.pixelSize: Tokens.fontSizeSmall
                 color: faceRow.tint
